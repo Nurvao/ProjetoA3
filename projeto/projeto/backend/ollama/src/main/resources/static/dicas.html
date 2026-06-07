@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dicas de Segurança</title>
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    body 
+    nav a:hover {
+      opacity: 0.7;
+    }
+
+    .container { 
+      padding: 50px 20px; 
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card { 
+      background: rgba(255, 255, 255, 0.1); 
+      padding: 30px; 
+      border-radius: 15px; 
+      backdrop-filter: blur(10px);
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    h1 { margin-bottom: 25px; }
+
+    h3 {
+      margin-top: 0;
+      color: #ffffff;
+    }
+
+    p {
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">← Voltar</a>
+  </nav>
+
+ <div class="container">
+    <h1>Dicas de Segurança</h1>
+    
+    <div class="card">
+      <h3 class="digitando" data-texto="1. Desconfie de Urgência"></h3>
+      <p class="digitando" data-texto="Mensagens que pedem ação imediata costumam ser golpes para induzir ao erro."></p>
+    </div>
+
+    <div class="card">
+      <h3 class="digitando" data-texto="2. Atenção ao HTTPS"></h3>
+      <p class="digitando" data-texto="Embora comum, o HTTPS não garante que o site seja honesto, apenas que a conexão é criptografada."></p>
+    </div>
+
+    <div class="card">
+      <h3 class="digitando" data-texto="3. Verifique o Domínio"></h3>
+      <p class="digitando" data-texto="Sempre confira o endereço completo. Golpistas trocam letras para te enganar."></p>
+    </div>
+
+    <div class="card">
+      <h3 class="digitando" data-texto="4. Links Encurtados"></h3>
+      <p class="digitando" data-texto="Evite clicar em links como bit.ly ou tinyurl se você não conhece a procedência da mensagem."></p>
+    </div>
+
+    <div class="card">
+      <h3 class="digitando" data-texto="5. Proteja seus Dados"></h3>
+      <p class="digitando" data-texto="Nunca informe senhas ou CPFs em páginas abertas através de links de e-mail ou SMS."></p>
+    </div>
+
+  </div>
+
+  <script>
+  function efeitoDigitando(elemento, texto, velocidade = 30) {
+    let i = 0;
+    function escrever() {
+      if (i < texto.length) {
+        elemento.textContent += texto.charAt(i);
+        i++;
+        setTimeout(escrever, velocidade);
+      }
+    }
+    escrever();
+  }
+
+  window.onload = () => {
+    const elementos = document.querySelectorAll('.digitando');
+
+    elementos.forEach((el, index) => {
+      const texto = el.getAttribute('data-texto');
+
+      setTimeout(() => {
+        efeitoDigitando(el, texto);
+      }, index * 500); // delay entre os cards
+    });
+  };
+</script>
+
+</body>
+</html>

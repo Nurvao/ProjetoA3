@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verificador de Links</title>
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #121212;
+      color: #e0e0e0;
+    }
+
+    .container { 
+      padding: 50px 20px; 
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    .card { 
+      background: rgba(255, 255, 255, 0.1); 
+      padding: 30px; 
+      border-radius: 15px; 
+      backdrop-filter: blur(10px);
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      box-sizing: border-box;
+    }
+
+    h1 { margin-bottom: 25px; }
+
+    nav { 
+      padding: 20px; 
+      text-align: left;
+      width: 100%;
+      max-width: 500px;
+      box-sizing: border-box;
+    }
+
+    nav a { 
+      color: white; 
+      text-decoration: none; 
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover { opacity: 0.7; }
+
+    /* Novo contêiner para alinhar Input e Lixeira lado a lado */
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      width: 100%;
+    }
+
+    input {
+      flex: 1; /* Faz o input ocupar todo o espaço restante */
+      padding: 15px;
+      border-radius: 10px;
+      border: none;
+      font-size: 16px;
+      box-sizing: border-box; 
+      background: rgba(0, 0, 0, 0.3);
+      color: white;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+    }
+
+    /* Estilo do botão de Limpar (Lixeira) */
+    .btn-limpar {
+      background: rgba(244, 67, 54, 0.15); /* Fundo avermelhado escuro */
+      border: 1px solid rgba(244, 67, 54, 0.3);
+      border-radius: 10px;
+      padding: 0 15px;
+      cursor: pointer;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+
+    .btn-limpar:hover {
+      background: rgba(244, 67, 54, 0.3);
+      transform: scale(1.05);
+    }
+
+    .btn-limpar:active {
+      transform: scale(0.95);
+    }
+
+    .btn-verificar {
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: white;
+      color: #4c4e52;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+      width: 100%;
+    }
+
+    .btn-verificar:hover {
+      background: #f0f0f0;
+      transform: scale(1.02);
+    }
+
+    .resultado {
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 18px;
+      padding: 15px;
+      border-radius: 10px;
+      display: none;
+      text-align: left;
+    }
+
+    .seguro { background: rgba(76, 175, 80, 0.3); color: #afffaf; border: 1px solid #4CAF50; }
+
+    .suspeito { background: rgba(244, 67, 54, 0.3); color: #ffadad; border: 1px solid #f44336; }
+
+    .loading-box {
+      display: none; 
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0;
+    }
+
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border: 5px solid rgba(255, 255, 255, 0.1);
+      border-top: 5px solid #ffffff;
+      border-radius: 50%;
+      animation: girar 1s linear infinite;
+      margin-bottom: 20px;
+    }
+
+    .status-texto {
+      font-size: 16px;
+      color: #cccccc;
+      font-style: italic;
+      min-height: 24px;
+    }
+
+    @keyframes girar {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html">← Voltar para Início</a>
+  </nav>
+
+  <div class="container">
+    <h1>Analisar Link</h1>
+    
+    <div class="card">
+      <div id="form-content">
+        <p>Cole a URL abaixo para verificar possíveis ameaças:</p>
+        
+        <div class="input-group">
+          <input type="text" id="linkInput" placeholder="https://exemplo.com.br">
+          <button class="btn-limpar" onclick="limparInput()" title="Limpar link">🗑️</button>
+        </div>
+
+        <button class="btn-verificar" onclick="verificarLink()">Verificar Agora</button>
+      </div>
+      
+      <div id="loading-box" class="loading-box">
+        <div class="spinner"></div>
+        <div id="status-texto" class="status-texto">Iniciando varredura...</div>
+      </div>
+      
+      <div id="resultado" class="resultado"></div>
+    </div>
+  </div>
+
+<script>
+// Nova função que limpa o input
+function limparInput() {
+    const input = document.getElementById('linkInput');
+    input.value = ''; // Esvazia o valor
+    input.focus(); // Coloca o cursor piscando de volta na caixa automaticamente
+}
+
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function verificarLink() {
+    const link = document.getElementById('linkInput').value;
+    const resultado = document.getElementById('resultado');
+    const formContent = document.getElementById('form-content');
+    const loadingBox = document.getElementById('loading-box');
+    const statusTexto = document.getElementById('status-texto');
+
+    if (!link) {
+        resultado.style.display = 'block';
+        resultado.textContent = 'Digite um link válido';
+        resultado.className = 'resultado suspeito';
+        return;
+    }
+
+    resultado.style.display = 'none';
+    formContent.style.display = 'none';
+    loadingBox.style.display = 'flex';
+
+    try {
+        statusTexto.textContent = 'Conectando ao servidor da API...';
+        
+        const fetchPromise = fetch('http://localhost:8080/link/validar', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ url: link })
+        });
+
+        await delay(1500);
+        statusTexto.textContent = 'Consultando registros no Banco de Dados...';
+
+        await delay(1800);
+        statusTexto.textContent = 'Inteligência Artificial analisando a estrutura do link...';
+
+        await delay(1200);
+
+        const response = await fetchPromise;
+        const data = await response.json();
+
+        loadingBox.style.display = 'none';
+        resultado.style.display = 'block';
+
+        resultado.innerHTML = `
+            <strong>Status:</strong> ${data.status}<br><br>
+            <strong>Risco:</strong> ${data.risco}%<br><br>
+            <strong>Origem:</strong> ${data.origem}<br><br>
+            <strong>Análise IA:</strong><br>
+            ${data.analiseIA}
+        `;
+
+        if (data.status === 'ALTO') {
+            resultado.className = 'resultado suspeito';
+        } else {
+            resultado.className = 'resultado seguro';
+        }
+
+        formContent.style.display = 'block';
+
+    } catch (error) {
+        loadingBox.style.display = 'none';
+        formContent.style.display = 'block';
+        resultado.style.display = 'block';
+        resultado.textContent = 'Erro ao conectar com o servidor';
+        resultado.className = 'resultado suspeito';
+    }
+}
+</script>
+</body>
+</html>

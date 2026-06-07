@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página Inicial - Verificador de Links</title>
+  <link rel="stylesheet" href="estilo.css">
+  <style>
+    .container {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 18px;
+      max-width: 600px;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 800px;
+      margin-top: 40px;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+    }
+
+    .feature-card h3 {
+      margin-bottom: 10px;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 14px;
+      opacity: 0.7;
+    }
+
+    .carrossel-wrapper {
+      width: 100%;
+      max-width: 850px;
+      margin: 20px auto 10px auto; 
+      overflow: hidden;
+      position: relative;
+      padding: 10px 0;
+    }
+
+    .carrossel-trilho {
+      display: flex;
+      gap: 20px;
+      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+      width: max-content;
+    }
+
+    .slide-card {
+      width: 280px;
+      min-height: 200px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 25px;
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      text-align: left;
+      box-sizing: border-box;
+      opacity: 0.4;
+      transform: scale(0.9);
+      transition: opacity 0.4s, transform 0.4s;
+    }
+
+    .slide-card.focado {
+      opacity: 1;
+      transform: scale(1);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .slide-card h3 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      font-size: 20px;
+      color: #ffffff;
+    }
+
+    .slide-card p {
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 0;
+      color: #cccccc;
+    }
+
+    .controles-carrossel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 35px;
+    }
+
+    .btn-nav {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+    }
+
+    .btn-nav:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .dots-container {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .dot.ativo {
+      background: #ffffff;
+      transform: scale(1.3);
+    }
+
+    .btn {
+      display: inline-block;
+      margin-bottom: 15px;
+      padding: 15px 35px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background: white;
+      color: #121212;
+      cursor: pointer;
+      font-weight: bold;
+      text-decoration: none;
+      transition: transform 0.3s, background-color 0.3s;
+      animation: pulsarBrilho 2s infinite ease-in-out;
+    }
+
+    .btn:hover {
+      background: #f0f0f0;
+      transform: translateY(-2px);
+    }
+
+    @keyframes pulsarBrilho {
+      0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+      }
+      70% {
+        box-shadow: 0 0 0 12px rgba(255, 255, 255, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Verificador de Links</h1>
+
+    <p>
+      Evite golpes de phishing. Nosso sistema permite que você
+      verifique qualquer link antes de acessá-lo, ajudando a proteger seus dados
+      pessoais e sua privacidade online.
+    </p>
+
+    <div class="carrossel-wrapper">
+      <div class="carrossel-trilho" id="trilho">
+        
+        <div class="slide-card">
+          <h3>1. Desconfie de Urgência</h3>
+          <p>Mensagens que pedem ação imediata ou ameaçam bloqueios costumam ser golpes para te induzir ao erro emocional.</p>
+        </div>
+
+        <div class="slide-card">
+          <h3>2. Atenção ao HTTPS</h3>
+          <p>Embora muito comum, o cadeado de segurança não garante que o site seja honesto, apenas que os dados trafegam criptografados.</p>
+        </div>
+
+        <div class="slide-card">
+          <h3>3. Verifique o Domínio</h3>
+          <p>Sempre confira o endereço completo na barra do navegador. Golpistas trocam letras imperceptíveis para imitar marcas famosas.</p>
+        </div>
+
+        <div class="slide-card">
+          <h3>4. Links Encurtados</h3>
+          <p>Evite clicar diretamente em links compactados (como bit.ly ou tinyurl) vindos de fontes desconhecidas ou SMS genéricos.</p>
+        </div>
+
+        <div class="slide-card">
+          <h3>5. Proteja seus Dados</h3>
+          <p>Nunca informe dados bancários, senhas ou o seu número de CPF em páginas que você abriu por meio de links recebidos aleatoriamente.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="controles-carrossel">
+      <button class="btn-nav" onclick="moverAnterior()" title="Anterior">❮</button>
+      <div class="dots-container" id="dots"></div>
+      <button class="btn-nav" onclick="moverProximoManual()" title="Próximo">❯</button>
+    </div>
+
+    <a href="verificador.html" class="btn">Começar Verificação</a>
+
+    <div class="features">
+      <div class="feature-card">
+        <h3>Rápido</h3>
+        <p>Verificação instantânea de links em poucos segundos.</p>
+      </div>
+
+      <div class="feature-card">
+        <h3>Seguro</h3>
+        <p>Ajuda a identificar possíveis ameaças antes de você clicar.</p>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 Verificador de Links
+    </footer>
+  </div>
+
+  <script>
+    const trilho = document.getElementById('trilho');
+    const cards = document.querySelectorAll('.slide-card');
+    const dotsContainer = document.getElementById('dots');
+    const totalCards = cards.length;
+    let indexAtual = 0;
+    let intervaloAuto;
+    const tempoDeExibicao = 4000;
+
+    cards.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      dot.onclick = () => irParaSlide(i);
+      dotsContainer.appendChild(dot);
+    });
+    const dots = document.querySelectorAll('.dot');
+
+    function atualizarCarrossel() {
+      cards.forEach(card => card.classList.remove('focado'));
+      cards[indexAtual].classList.add('focado');
+
+      dots.forEach(dot => dot.classList.remove('ativo'));
+      dots[indexAtual].classList.add('ativo');
+
+      const cardLargura = cards[0].offsetWidth;
+      const gap = 20;
+      
+      const wrapperLargura = document.querySelector('.carrossel-wrapper').offsetWidth;
+      const deslocamentoCentralizado = (wrapperLargura / 2) - (cardLargura / 2);
+
+      const posicaoX = -(indexAtual * (cardLargura + gap)) + deslocamentoCentralizado;
+      trilho.style.transform = `translateX(${posicaoX}px)`;
+    }
+
+    function moverProximo() {
+      indexAtual = (indexAtual + 1) % totalCards;
+      atualizarCarrossel();
+    }
+
+    function moverProximoManual() {
+      moverProximo();
+      resetarTimer();
+    }
+
+    function moverAnterior() {
+      indexAtual = (indexAtual - 1 + totalCards) % totalCards;
+      atualizarCarrossel();
+      resetarTimer();
+    }
+
+    function irParaSlide(index) {
+      indexAtual = index;
+      atualizarCarrossel();
+      resetarTimer();
+    }
+
+    function resetarTimer() {
+      clearInterval(intervaloAuto);
+      intervaloAuto = setInterval(moverProximo, tempoDeExibicao);
+    }
+
+    window.onload = () => {
+      atualizarCarrossel();
+      intervaloAuto = setInterval(moverProximo, tempoDeExibicao);
+    };
+
+    window.onresize = () => {
+      atualizarCarrossel();
+    };
+  </script>
+</body>
+</html>
