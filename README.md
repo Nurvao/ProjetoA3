@@ -246,9 +246,3 @@ Integrantes:
 
 - Enzo Gross Almeida Mota
 - Felipe Cezar Ramos Firmino
-
----
-
-## 📄 Licença
-
-Projeto acadêmico desenvolvido para fins educacionais.
